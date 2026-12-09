@@ -1,0 +1,29 @@
+# Зависимости Node.js
+node_modules/
+
+# Переменные окружения и секреты (пароли БД, ключи Twitch, SESSION_SECRET)
+.env
+.env.local
+.env.*.local
+
+# Файлы со Steam-ключами и локальные базы данных (чтобы не слить ключи в репозиторий!)
+keys.txt
+*.db
+*.sqlite
+*.sqlite3
+
+# Логи и кэш
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.eslintcache
+
+# Системные файлы Windows и macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Настройки редакторов кода (VS Code, WebStorm)
+.vscode/
+.idea/
