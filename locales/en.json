@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "title": "Army of Chat — Steam Playtest"
+  },
+  "brand": {
+    "kicker": "Steam Playtest"
+  },
+  "hero": {
+    "title": "Join the Army",
+    "description": "A physics-focused fantasy sandbox for the streamer and thousands of viewers in chat. Request access to the playtest directly on Steam!",
+    "button": "Join Steam Playtest",
+    "availability": "Instant access via our official Steam store page"
+  },
+  "nav": {
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy"
+  },
+  "legal": {
+    "closeLabel": "Close",
+    "terms": {
+      "eyebrow": "Participation Rules",
+      "title": "Terms of Service",
+      "paragraphs": [
+        "By participating in the Army of Chat Steam Playtest, you confirm that you meet the minimum age requirement to use Steam in your country and agree to follow community guidelines.",
+        "The playtest build is provided free of charge 'as is'. Game progress, balance, and features may be modified or reset during development.",
+        "You are welcome to stream gameplay and share content from the playtest on Twitch, YouTube, and other platforms."
+      ]
+    },
+    "privacy": {
+      "eyebrow": "Your Data",
+      "title": "Privacy Policy",
+      "paragraphs": [
+        "To power live chat interactions, the game connects to Steam services and the Twitch API (reading viewer usernames, user IDs, and real-time chat messages).",
+        "This data is processed strictly during active gameplay sessions to trigger in-game events. We do not sell or share your personal data with third-party advertisers.",
+        "You can revoke the game's access anytime in your Twitch Connections settings."
+      ]
+    }
+  }
+}

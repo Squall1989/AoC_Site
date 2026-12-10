@@ -352,97 +352,25 @@
     transform: translateX(-50%);
 }
 
-.windmill {
-    position: absolute;
-    z-index: 2;
-    bottom: 47%;
-    left: clamp(0%, 3vw, 4%);
-    width: 112px;
-    height: 164px;
-    filter: drop-shadow(7px 9px 0 rgba(31, 40, 24, 0.2));
-    transform: rotate(-1deg);
+.custom-windmill {
+  position: absolute;
+  left: 2%;            /* Сдвинули ближе к левому краю */
+  bottom: 52%;         /* Подняли выше */
+  width: 180px;
+  height: auto;
+  z-index: 15;
+  pointer-events: none;
 }
 
-.windmill-body {
-    position: absolute;
-    right: 12px;
-    bottom: 0;
-    width: 73px;
-    height: 112px;
-    border: 3px solid #263123;
-    background: linear-gradient(90deg, transparent 47%, rgba(67, 43, 24, 0.38) 48% 52%, transparent 53%), repeating-linear-gradient(0deg, #9c6b3d 0 18px, #543b25 18px 21px);
-    clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+.custom-tower {
+  position: absolute;
+  right: 2%;           /* Сдвинули ближе к правому краю */
+  bottom: 54%;         /* Подняли выше */
+  width: 160px;
+  height: auto;
+  z-index: 15;
+  pointer-events: none;
 }
-
-.windmill-roof {
-    position: absolute;
-    z-index: 2;
-    top: 25px;
-    left: 18px;
-    width: 84px;
-    height: 38px;
-    border: 3px solid #202b20;
-    background: #443120;
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-.windmill-door {
-    position: absolute;
-    bottom: -1px;
-    left: 50%;
-    width: 24px;
-    height: 40px;
-    border: 3px solid #293125;
-    border-radius: 10px 10px 0 0;
-    background: linear-gradient(90deg, transparent 44%, #372619 45% 55%, transparent 56%), #69482d;
-    transform: translateX(-50%);
-}
-
-.windmill-window {
-    position: absolute;
-    top: 27px;
-    left: 50%;
-    width: 17px;
-    height: 19px;
-    border: 3px solid #2b3427;
-    background: #85b4b6;
-    transform: translateX(-50%);
-}
-
-.windmill-wheel {
-    position: absolute;
-    z-index: 4;
-    top: 43px;
-    left: 57px;
-    width: 15px;
-    height: 15px;
-    border: 3px solid #20281e;
-    border-radius: 50%;
-    background: #d3b16f;
-}
-
-    .windmill-wheel span {
-        position: absolute;
-        top: 4px;
-        left: -47px;
-        width: 104px;
-        height: 7px;
-        border: 2px solid #222b20;
-        background: #765234;
-        transform-origin: center;
-    }
-
-        .windmill-wheel span:nth-child(2) {
-            transform: rotate(45deg);
-        }
-
-        .windmill-wheel span:nth-child(3) {
-            transform: rotate(90deg);
-        }
-
-        .windmill-wheel span:nth-child(4) {
-            transform: rotate(135deg);
-        }
 
 .stone-tower {
     position: absolute;
@@ -455,88 +383,18 @@
     transform: rotate(0.5deg);
 }
 
-.tower-crown {
-    position: absolute;
-    z-index: 2;
-    top: 0;
-    left: -5px;
-    width: 101px;
-    height: 33px;
-    border: 3px solid #3c3b32;
-    border-top: 0;
-    background: #a99e84;
-}
-
-    .tower-crown span {
-        position: absolute;
-        top: -15px;
-        width: 28px;
-        height: 18px;
-        border: 3px solid #3c3b32;
-        border-bottom: 0;
-        background: #b8aa8d;
-    }
-
-        .tower-crown span:first-child {
-            left: -2px;
-        }
-
-        .tower-crown span:nth-child(2) {
-            left: 34px;
-        }
-
-        .tower-crown span:last-child {
-            right: -2px;
-        }
-
-.tower-body {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 111px;
-    border: 3px solid #3c3b32;
-    background: linear-gradient(90deg, transparent 0 48%, #6f6857 48% 52%, transparent 52%) 0 0 / 54px 25px, linear-gradient(90deg, #aba086 0 52%, #968d79 52% 100%) 0 0 / 54px 25px;
-    clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
-}
-
-    .tower-body::after {
-        position: absolute;
-        inset: 24px 0 auto;
-        height: 3px;
-        background: #6f6857;
-        box-shadow: 0 25px 0 #6f6857, 0 50px 0 #6f6857, 0 75px 0 #6f6857;
-        content: "";
-    }
-
-.tower-window {
-    position: absolute;
-    z-index: 2;
-    top: 19px;
-    left: 50%;
-    width: 14px;
-    height: 22px;
-    border: 3px solid #37372f;
-    border-radius: 8px 8px 1px 1px;
-    background: #394333;
-    transform: translateX(-50%);
-}
-
-.tower-door {
-    position: absolute;
-    z-index: 2;
-    bottom: -1px;
-    left: 50%;
-    width: 31px;
-    height: 42px;
-    border: 3px solid #3c3b32;
-    border-radius: 14px 14px 0 0;
-    background: #514739;
-    transform: translateX(-50%);
-}
-
-.tower-body i {
-    display: none;
+/* Адаптация для телефонов */
+@media (max-width: 768px) {
+  .custom-windmill {
+    width: 110px;
+    left: 4%;
+    bottom: 10%;
+  }
+  .custom-tower {
+    width: 100px;
+    right: 4%;
+    bottom: 11%;
+  }
 }
 
 .legal-drawer {
@@ -694,4 +552,36 @@
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+.lang-switcher {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(8px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.lang-switcher a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.lang-switcher a:hover,
+.lang-switcher a.active {
+  color: #ffffff;
+}
+
+.lang-switcher span {
+  color: rgba(255, 255, 255, 0.3);
 }

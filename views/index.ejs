@@ -1,14 +1,20 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="<%= lang %>">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Army of Chat — Steam Playtest</title>
+  <title><%= t.meta.title %></title>
   <link rel="stylesheet" href="/css/style.css" />
   <script src="/js/main.js" defer></script>
 </head>
 <body>
   <main class="site-shell">
+    <nav class="lang-switcher" aria-label="Language switcher">
+      <a href="/?lang=ru" class="<%= lang === 'ru' ? 'active' : '' %>">RU</a>
+      <span>/</span>
+      <a href="/?lang=en" class="<%= lang === 'en' ? 'active' : '' %>">EN</a>
+    </nav>
+
     <div class="sun-glow" aria-hidden="true"></div>
     <div class="cloud cloud-one" aria-hidden="true"></div>
     <div class="cloud cloud-two" aria-hidden="true"></div>
@@ -25,95 +31,40 @@
     <section class="request-card" aria-labelledby="request-title">
       <div class="card-kicker">
         <span></span>
-        Steam Playtest
+        <%= t.brand.kicker %>
         <span></span>
       </div>
 
-      <% if (error) { %>
-        <h1 id="request-title">Ошибка</h1>
-        <p class="card-copy" style="color: #fca5a5;"><%= error %></p>
-      <% } else if (!user) { %>
-        <h1 id="request-title">Вступай в армию</h1>
-        <p class="card-copy">
-          Авторизуйся через Twitch, чтобы получить ключ и присоединиться к закрытому тестированию.
-        </p>
+      <h1 id="request-title"><%= t.hero.title %></h1>
+      <p class="card-copy"><%= t.hero.description %></p>
 
-        <a href="/auth/twitch" class="twitch-button" style="text-decoration: none;">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              fill="currentColor"
-              d="M4.3 2 2.8 5.8v13.7H8V22h2.9l2.6-2.5h4L22 15V2H4.3Zm15.2 11.8-2.6 2.6h-4.2l-2.6 2.5v-2.5H6.5V4.6h13v9.2Z"
-            />
-            <path fill="currentColor" d="M15.8 7.1h1.7v5.1h-1.7zm-4.6 0h1.7v5.1h-1.7z" />
-          </svg>
-          <span>Войти через Twitch</span>
-          <span class="button-arrow" aria-hidden="true">→</span>
-        </a>
+      <a href="<%= steamUrl %>" target="_blank" rel="noopener noreferrer" class="twitch-button" style="text-decoration: none;">
+        <!-- Иконка Steam -->
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/>
+        </svg>
+        <span><%= t.hero.button %></span>
+        <span class="button-arrow" aria-hidden="true">→</span>
+      </a>
 
-        <p class="availability">
-          <span aria-hidden="true"></span>
-          Ключи выдаются в порядке очереди
-        </p>
-      <% } else { %>
-        <h1 id="request-title">Привет, <%= user.display_name || user.login %>!</h1>
-
-        <% if (keyData) { %>
-          <p class="card-copy">
-            Твой личный ключ для активации в Steam (очередь #<%= keyData.id %>):
-          </p>
-          <div class="steam-key-display" id="steam-key-text"><%= keyData.steam_key %></div>
-          
-          <button class="twitch-button" type="button" id="btn-copy-key">
-            <span>Скопировать ключ</span>
-            <span class="button-arrow" aria-hidden="true">📋</span>
-          </button>
-          <div class="copy-feedback" id="copy-status"></div>
-        <% } else { %>
-          <p class="card-copy">
-            К сожалению, все ключи для этой волны плейтеста уже разобрали. Следи за анонсами следующей волны!
-          </p>
-        <% } %>
-      <% } %>
+      <p class="availability">
+        <span aria-hidden="true"></span>
+        <%= t.hero.availability %>
+      </p>
     </section>
 
     <nav class="legal-links" aria-label="Юридическая информация">
-      <button type="button" id="btn-terms">Условия использования</button>
+      <button type="button" id="btn-terms"><%= t.nav.terms %></button>
       <i aria-hidden="true"></i>
-      <button type="button" id="btn-privacy">Политика конфиденциальности</button>
+      <button type="button" id="btn-privacy"><%= t.nav.privacy %></button>
     </nav>
 
     <div class="landscape" aria-hidden="true">
       <div class="hill hill-back"></div>
       <div class="hill hill-front"></div>
       <div class="road"></div>
-      <div class="windmill">
-        <div class="windmill-roof"></div>
-        <div class="windmill-body">
-          <span class="windmill-door"></span>
-          <span class="windmill-window"></span>
-        </div>
-        <div class="windmill-wheel">
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-      </div>
-      <div class="stone-tower">
-        <div class="tower-crown">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="tower-body">
-          <span class="tower-window"></span>
-          <span class="tower-door"></span>
-          <i></i>
-          <i></i>
-          <i></i>
-          <i></i>
-        </div>
-      </div>
+      <img src="/images/windmill.png" alt="" class="custom-windmill" />
+      <img src="/images/tower.png" alt="" class="custom-tower" />
     </div>
 
     <aside class="legal-drawer" id="legal-drawer" aria-hidden="true" aria-live="polite">
@@ -123,7 +74,7 @@
             <p id="legal-eyebrow"></p>
             <h2 id="legal-title"></h2>
           </div>
-          <button class="close-button" type="button" id="btn-close-legal" aria-label="Закрыть">
+          <button class="close-button" type="button" id="btn-close-legal" aria-label="<%= t.legal.closeLabel %>">
             <span></span>
             <span></span>
           </button>
@@ -132,5 +83,9 @@
       </div>
     </aside>
   </main>
+
+  <script id="locale-data" type="application/json">
+    <%- JSON.stringify({ legal: t.legal }) %>
+  </script>
 </body>
 </html>

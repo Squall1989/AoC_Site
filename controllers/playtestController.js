@@ -1,45 +1,59 @@
 const KeyModel = require('../models/keyModel');
+const locales = {
+  ru: require('../locales/ru.json'),
+  en: require('../locales/en.json')
+};
 
 class PlaytestController {
-  // Рендер главной страницы
+  static getLanguage(req) {
+
+    const queryLang = req.query.lang;
+    if (queryLang === 'en' || queryLang === 'ru') {
+      return queryLang;
+    }
+
+    const acceptLang = req.headers['accept-language'] || '';
+    return acceptLang.toLowerCase().includes('ru') ? 'ru' : 'en';
+  }
+
   static async renderHome(req, res) {
+    const lang = PlaytestController.getLanguage(req);
+    const t = locales[lang];
+
     if (!req.isAuthenticated()) {
-      return res.render('index', { user: null, keyData: null, error: null });
+      return res.render('index', {
+        user: null,
+        keyData: null,
+        error: null,
+        lang,
+        t
+      });
     }
 
     const twitchId = req.user.id;
     try {
-      // 1. Проверяем наличие уже выданного ключа
       let keyData = await KeyModel.findByTwitchId(twitchId);
 
-      // 2. Если ключа нет — выдаем следующий по порядку
       if (!keyData) {
         keyData = await KeyModel.claimNextKey(twitchId);
       }
 
       res.render('index', {
         user: req.user,
-        keyData: keyData, // Содержит { id, steam_key } или null, если ключи кончились
-        error: null
+        keyData: keyData,
+        error: null,
+        lang,
+        t
       });
     } catch (err) {
       console.error('Ошибка контроллера:', err);
       res.status(500).render('index', {
         user: req.user,
         keyData: null,
-        error: 'Ошибка сервера при обращении к базе данных.'
+        error: t.errors.dbError,
+        lang,
+        t
       });
-    }
-  }
-
-  // API-метод для кнопки инициализации БД
-  static async initDatabase(req, res) {
-    try {
-      await KeyModel.initTable();
-      res.json({ success: true, message: 'Подключение успешно! Таблица playtest_keys готова.' });
-    } catch (err) {
-      console.error('Ошибка БД:', err);
-      res.status(500).json({ success: false, message: 'Ошибка подключения: ' + err.message });
     }
   }
 }
